@@ -26,6 +26,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.networkanalyzer.ui.dns.DnsWhoisScreen
 import com.networkanalyzer.ui.ping.PingScreen
+import com.networkanalyzer.ui.portscan.PortScanScreen
 import com.networkanalyzer.ui.scanner.ScannerScreen
 import com.networkanalyzer.ui.traceroute.TracerouteScreen
 import com.networkanalyzer.ui.theme.Background
@@ -99,6 +100,7 @@ fun AppNavGraph() {
                             Screen.Ping -> PingScreen()
                             Screen.Traceroute -> TracerouteScreen()
                             Screen.DnsWhois -> DnsWhoisScreen()
+                            Screen.PortScan -> PortScanScreen()
                             else -> PlaceholderScreen(screen.title)
                         }
                     }
