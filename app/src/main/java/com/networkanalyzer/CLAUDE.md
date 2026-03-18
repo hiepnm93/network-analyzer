@@ -8,6 +8,4 @@
 | ID | Time | T | Title | Read |
 |----|------|---|-------|------|
 | #831 | 5:14 AM | 🟣 | MainActivity integrated with navigation graph and theme system | ~448 |
-| #827 | 5:13 AM | 🟣 | Complete Android project scaffold created and verified with successful build | ~621 |
-| #826 | 5:12 AM | 🟣 | Network Analyzer project infrastructure fully scaffolded and committed | ~370 |
 </claude-mem-context>
