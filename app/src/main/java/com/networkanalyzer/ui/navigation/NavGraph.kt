@@ -30,6 +30,7 @@ import com.networkanalyzer.ui.portscan.PortScanScreen
 import com.networkanalyzer.ui.scanner.ScannerScreen
 import com.networkanalyzer.ui.speedtest.SpeedTestScreen
 import com.networkanalyzer.ui.traceroute.TracerouteScreen
+import com.networkanalyzer.ui.wifi.WifiSignalScreen
 import com.networkanalyzer.ui.theme.Background
 import com.networkanalyzer.ui.theme.Primary
 import com.networkanalyzer.ui.theme.TextPrimary
@@ -103,6 +104,7 @@ fun AppNavGraph() {
                             Screen.DnsWhois -> DnsWhoisScreen()
                             Screen.PortScan -> PortScanScreen()
                             Screen.SpeedTest -> SpeedTestScreen()
+                            Screen.WifiSignal -> WifiSignalScreen()
                             else -> PlaceholderScreen(screen.title)
                         }
                     }
