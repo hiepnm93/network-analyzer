@@ -8,7 +8,4 @@
 | ID | Time | T | Title | Read |
 |----|------|---|-------|------|
 | #870 | 6:02 AM | 🟣 | TracerouteViewModel implemented with geolocation | ~413 |
-| #868 | " | 🟣 | LAN Scanner and Ping features implemented with UI components | ~690 |
-| #863 | 5:59 AM | 🟣 | LAN Scanner ViewModel implemented with device enrichment | ~497 |
-| #856 | 5:23 AM | 🟣 | Ping feature ViewModel implemented with reactive state management | ~456 |
 </claude-mem-context>
