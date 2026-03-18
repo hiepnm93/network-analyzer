@@ -35,6 +35,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import com.networkanalyzer.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
@@ -101,7 +103,7 @@ fun PingScreen(viewModel: PingViewModel = hiltViewModel()) {
             OutlinedTextField(
                 value = host,
                 onValueChange = { host = it },
-                label = { Text("Host / IP", color = TextSecondary) },
+                label = { Text(stringResource(R.string.label_host_ip), color = TextSecondary) },
                 singleLine = true,
                 enabled = !isRunning,
                 modifier = Modifier.weight(1f),
@@ -135,7 +137,7 @@ fun PingScreen(viewModel: PingViewModel = hiltViewModel()) {
                 shape = RoundedCornerShape(8.dp)
             ) {
                 Text(
-                    text = if (isRunning) "STOP" else "GO",
+                    text = if (isRunning) stringResource(R.string.btn_stop) else stringResource(R.string.btn_go),
                     color = if (isRunning) TextPrimary else Background,
                     fontWeight = FontWeight.Bold
                 )
@@ -145,7 +147,7 @@ fun PingScreen(viewModel: PingViewModel = hiltViewModel()) {
         Spacer(modifier = Modifier.height(8.dp))
 
         // --- Count selector ---
-        SelectorRow(label = "Count:") {
+        SelectorRow(label = stringResource(R.string.label_count)) {
             COUNT_LABELS.forEachIndexed { index, label ->
                 FilterChip(
                     selected = selectedCountIndex == index,
@@ -164,7 +166,7 @@ fun PingScreen(viewModel: PingViewModel = hiltViewModel()) {
         Spacer(modifier = Modifier.height(4.dp))
 
         // --- Packet size selector ---
-        SelectorRow(label = "Size (B):") {
+        SelectorRow(label = stringResource(R.string.label_size_bytes)) {
             SIZE_OPTIONS.forEachIndexed { index, size ->
                 FilterChip(
                     selected = selectedSizeIndex == index,
@@ -204,15 +206,15 @@ fun PingScreen(viewModel: PingViewModel = hiltViewModel()) {
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = if (isRunning) "LIVE" else "IDLE",
+                            text = if (isRunning) stringResource(R.string.status_live) else stringResource(R.string.status_idle),
                             color = if (isRunning) Success else TextSecondary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        LabeledValue("Sent", stats.sent.toString())
-                        LabeledValue("Lost", stats.lost.toString(), valueColor = if (stats.lost > 0) Error else TextPrimary)
+                        LabeledValue(stringResource(R.string.ping_sent), stats.sent.toString())
+                        LabeledValue(stringResource(R.string.ping_lost), stats.lost.toString(), valueColor = if (stats.lost > 0) Error else TextPrimary)
                     }
                 }
 
@@ -238,11 +240,11 @@ fun PingScreen(viewModel: PingViewModel = hiltViewModel()) {
                         (stats.lost * 100.0 / stats.sent)
                     else 0.0
 
-                    StatItem("Min", "${stats.minMs.toInt()} ms")
-                    StatItem("Avg", "${stats.avgMs.toInt()} ms")
-                    StatItem("Max", "${stats.maxMs.toInt()} ms")
-                    StatItem("Jitter", "${stats.jitterMs.toInt()} ms")
-                    StatItem("Loss", "${"%.0f".format(lossPercent)}%",
+                    StatItem(stringResource(R.string.ping_min), "${stats.minMs.toInt()} ms")
+                    StatItem(stringResource(R.string.ping_avg), "${stats.avgMs.toInt()} ms")
+                    StatItem(stringResource(R.string.ping_max), "${stats.maxMs.toInt()} ms")
+                    StatItem(stringResource(R.string.ping_jitter), "${stats.jitterMs.toInt()} ms")
+                    StatItem(stringResource(R.string.ping_loss), "${"%.0f".format(lossPercent)}%",
                         valueColor = if (lossPercent > 0) Error else Success)
                 }
             }
@@ -329,7 +331,7 @@ private fun PingResultRow(result: PingResult) {
             )
             if (result.isTimeout) {
                 Text(
-                    text = "★ timeout",
+                    text = stringResource(R.string.ping_timeout),
                     color = Error,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,

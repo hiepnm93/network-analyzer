@@ -7,6 +7,8 @@
 
 | ID | Time | T | Title | Read |
 |----|------|---|-------|------|
+| #906 | 6:24 AM | 🟣 | Speed Test screen internationalized | ~325 |
+| #894 | 6:18 AM | 🟣 | All seven network analysis features plus settings completed | ~719 |
 | #886 | 6:14 AM | 🟣 | Speed test feature implemented with Cloudflare CDN measurement and history tracking | ~656 |
 | #885 | 6:13 AM | 🟣 | Speed Test feature implemented with direct CDN measurement | ~422 |
 </claude-mem-context>

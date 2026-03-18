@@ -15,7 +15,9 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.networkanalyzer.R
 import com.networkanalyzer.ui.theme.Background
 import com.networkanalyzer.ui.theme.Card
 import com.networkanalyzer.ui.theme.Primary
@@ -42,12 +44,12 @@ fun AppDrawer(
                 .width(280.dp)
         ) {
             Text(
-                text = "Network Analyzer",
+                text = stringResource(R.string.app_name),
                 style = Typography.titleLarge.copy(color = Primary)
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "v1.0.0",
+                text = stringResource(R.string.app_version),
                 style = Typography.bodyMedium.copy(color = TextSecondary)
             )
         }

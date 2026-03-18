@@ -33,6 +33,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import com.networkanalyzer.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -89,7 +91,7 @@ fun TracerouteScreen(viewModel: TracerouteViewModel = hiltViewModel()) {
             OutlinedTextField(
                 value = host,
                 onValueChange = { host = it },
-                label = { Text("Host / IP", color = TextSecondary) },
+                label = { Text(stringResource(R.string.label_host_ip), color = TextSecondary) },
                 singleLine = true,
                 enabled = !isRunning,
                 modifier = Modifier.weight(1f),
@@ -123,7 +125,7 @@ fun TracerouteScreen(viewModel: TracerouteViewModel = hiltViewModel()) {
                 shape = RoundedCornerShape(8.dp)
             ) {
                 Text(
-                    text = if (isRunning) "STOP" else "GO",
+                    text = if (isRunning) stringResource(R.string.btn_stop) else stringResource(R.string.btn_go),
                     color = if (isRunning) TextPrimary else Background,
                     fontWeight = FontWeight.Bold
                 )
@@ -133,7 +135,7 @@ fun TracerouteScreen(viewModel: TracerouteViewModel = hiltViewModel()) {
         Spacer(modifier = Modifier.height(8.dp))
 
         // --- Max hops selector ---
-        OptionRow(label = "Max Hops:") {
+        OptionRow(label = stringResource(R.string.label_max_hops)) {
             MAX_HOPS_OPTIONS.forEachIndexed { index, value ->
                 FilterChip(
                     selected = selectedMaxHopsIndex == index,
@@ -152,7 +154,7 @@ fun TracerouteScreen(viewModel: TracerouteViewModel = hiltViewModel()) {
         Spacer(modifier = Modifier.height(4.dp))
 
         // --- Protocol selector ---
-        OptionRow(label = "Protocol:") {
+        OptionRow(label = stringResource(R.string.label_protocol)) {
             PROTOCOL_OPTIONS.forEachIndexed { index, proto ->
                 FilterChip(
                     selected = selectedProtocolIndex == index,
@@ -181,7 +183,7 @@ fun TracerouteScreen(viewModel: TracerouteViewModel = hiltViewModel()) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Hop ${hops.size} / $maxHops",
+                text = stringResource(R.string.traceroute_hop_progress, hops.size, maxHops),
                 color = TextSecondary,
                 fontSize = 11.sp
             )
@@ -247,21 +249,21 @@ private fun TableHeader() {
                 modifier = Modifier.width(28.dp)
             )
             Text(
-                text = "IP",
+                text = stringResource(R.string.traceroute_col_ip),
                 color = Primary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.width(110.dp)
             )
             Text(
-                text = "Location",
+                text = stringResource(R.string.traceroute_col_location),
                 color = Primary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = "ms",
+                text = stringResource(R.string.traceroute_col_ms),
                 color = Primary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold

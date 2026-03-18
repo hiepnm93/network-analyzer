@@ -14,6 +14,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.networkanalyzer.ui.theme.*
+import androidx.compose.ui.res.stringResource
+import com.networkanalyzer.R
 
 @Composable
 fun AboutScreen() {
@@ -37,27 +39,24 @@ fun AboutScreen() {
             ) {
                 Icon(
                     imageVector = Icons.Filled.Router,
-                    contentDescription = "App icon",
+                    contentDescription = stringResource(R.string.about_app_icon_desc),
                     tint = Primary,
                     modifier = Modifier.size(64.dp)
                 )
                 Text(
-                    text = "Network Analyzer",
+                    text = stringResource(R.string.app_name),
                     color = Primary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Version 1.0.0",
+                    text = stringResource(R.string.app_version_full),
                     color = TextSecondary,
                     fontSize = 13.sp
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "A comprehensive network diagnostic toolkit for Android. " +
-                           "Scan your local network, measure connection speed, trace routes, " +
-                           "look up DNS records, analyze WiFi signal strength, and more — " +
-                           "all from one app.",
+                    text = stringResource(R.string.about_app_description),
                     color = TextPrimary,
                     fontSize = 14.sp,
                     lineHeight = 20.sp
@@ -66,14 +65,14 @@ fun AboutScreen() {
         }
 
         // Developer
-        AboutCard(title = "Developer") {
-            AboutRow(label = "Name", value = "Network Analyzer Team")
-            AboutRow(label = "Contact", value = "support@networkanalyzer.app")
-            AboutRow(label = "Website", value = "https://networkanalyzer.app")
+        AboutCard(title = stringResource(R.string.about_developer)) {
+            AboutRow(label = stringResource(R.string.about_dev_name), value = stringResource(R.string.about_dev_name_value))
+            AboutRow(label = stringResource(R.string.about_dev_contact), value = stringResource(R.string.about_dev_contact_value))
+            AboutRow(label = stringResource(R.string.about_dev_website), value = stringResource(R.string.about_dev_website_value))
         }
 
         // Open Source Licenses
-        AboutCard(title = "Open Source Licenses") {
+        AboutCard(title = stringResource(R.string.about_oss_licenses)) {
             LicenseRow(
                 library = "OsmDroid",
                 version = "6.1.x",
@@ -118,11 +117,9 @@ fun AboutScreen() {
         }
 
         // Legal
-        AboutCard(title = "Legal") {
+        AboutCard(title = stringResource(R.string.about_legal)) {
             Text(
-                text = "This app is provided as-is, without warranty of any kind. " +
-                       "Network scanning features should only be used on networks you own " +
-                       "or have explicit permission to test.",
+                text = stringResource(R.string.about_legal_text),
                 color = TextSecondary,
                 fontSize = 12.sp,
                 lineHeight = 18.sp

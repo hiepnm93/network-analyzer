@@ -40,7 +40,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import com.networkanalyzer.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -95,7 +97,7 @@ fun DnsWhoisScreen(viewModel: DnsViewModel = hiltViewModel()) {
             OutlinedTextField(
                 value = domain,
                 onValueChange = { domain = it },
-                label = { Text("Domain", color = TextSecondary) },
+                label = { Text(stringResource(R.string.label_domain), color = TextSecondary) },
                 singleLine = true,
                 modifier = Modifier.weight(1f),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -122,7 +124,7 @@ fun DnsWhoisScreen(viewModel: DnsViewModel = hiltViewModel()) {
                 shape = RoundedCornerShape(8.dp)
             ) {
                 Text(
-                    text = "LOOK",
+                    text = stringResource(R.string.btn_look),
                     color = Background,
                     fontWeight = FontWeight.Bold
                 )
@@ -215,7 +217,7 @@ private fun DnsTab(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Server:",
+                text = stringResource(R.string.label_server),
                 color = TextSecondary,
                 fontSize = 12.sp,
                 modifier = Modifier.width(50.dp)
@@ -246,7 +248,7 @@ private fun DnsTab(
 
         if (dnsResults.isEmpty()) {
             Text(
-                text = "Enter a domain and press LOOK to query DNS records.",
+                text = stringResource(R.string.dns_hint),
                 color = TextSecondary,
                 fontSize = 13.sp
             )
@@ -312,7 +314,7 @@ private fun WhoisTab(whoisInfo: WhoisInfo?, context: Context) {
     ) {
         if (whoisInfo == null) {
             Text(
-                text = "Enter a domain and press LOOK to retrieve WHOIS information.",
+                text = stringResource(R.string.whois_hint),
                 color = TextSecondary,
                 fontSize = 13.sp
             )
@@ -320,26 +322,26 @@ private fun WhoisTab(whoisInfo: WhoisInfo?, context: Context) {
         }
 
         // Domain info card
-        WhoisSectionCard(title = "Domain Info") {
-            WhoisRow("Registrar", whoisInfo.registrar)
-            WhoisRow("Created", whoisInfo.created)
-            WhoisRow("Expires", whoisInfo.expires)
-            WhoisRow("Updated", whoisInfo.updated)
+        WhoisSectionCard(title = stringResource(R.string.whois_domain_info)) {
+            WhoisRow(stringResource(R.string.whois_registrar), whoisInfo.registrar)
+            WhoisRow(stringResource(R.string.whois_created), whoisInfo.created)
+            WhoisRow(stringResource(R.string.whois_expires), whoisInfo.expires)
+            WhoisRow(stringResource(R.string.whois_updated), whoisInfo.updated)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
         // Registrant card
-        WhoisSectionCard(title = "Registrant") {
-            WhoisRow("Organization", whoisInfo.registrantOrg)
-            WhoisRow("Country", whoisInfo.registrantCountry)
+        WhoisSectionCard(title = stringResource(R.string.whois_registrant)) {
+            WhoisRow(stringResource(R.string.whois_organization), whoisInfo.registrantOrg)
+            WhoisRow(stringResource(R.string.whois_country), whoisInfo.registrantCountry)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
         // Name servers card
         if (whoisInfo.nameServers.isNotEmpty()) {
-            WhoisSectionCard(title = "Name Servers") {
+            WhoisSectionCard(title = stringResource(R.string.whois_name_servers)) {
                 whoisInfo.nameServers.forEach { ns ->
                     Text(
                         text = ns,
@@ -365,7 +367,7 @@ private fun WhoisTab(whoisInfo: WhoisInfo?, context: Context) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = "COPY RAW",
+                text = stringResource(R.string.btn_copy_raw),
                 color = Primary,
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp

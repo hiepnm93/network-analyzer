@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">Network Analyzer</string>
+    <string name="app_version">v1.0.0</string>
+    <string name="app_version_full">Phiên bản 1.0.0</string>
+
+    <!-- Navigation / Screen titles -->
+    <string name="screen_scanner">Quét mạng LAN</string>
+    <string name="screen_ping">Ping</string>
+    <string name="screen_traceroute">Traceroute</string>
+    <string name="screen_dns_whois">DNS / Whois</string>
+    <string name="screen_port_scan">Quét cổng</string>
+    <string name="screen_speed_test">Test tốc độ</string>
+    <string name="screen_wifi_signal">Tín hiệu WiFi</string>
+    <string name="screen_settings">Cài đặt</string>
+    <string name="screen_about">Giới thiệu</string>
+
+    <!-- Common buttons -->
+    <string name="btn_go">BẮT ĐẦU</string>
+    <string name="btn_stop">DỪNG</string>
+    <string name="btn_scan_network">QUÉT MẠNG</string>
+    <string name="btn_stop_scan">DỪNG QUÉT</string>
+    <string name="btn_look">TRA CỨU</string>
+    <string name="btn_start_test">BẮT ĐẦU KIỂM TRA</string>
+    <string name="btn_copy_raw">SAO CHÉP RAW</string>
+    <string name="btn_copy_results">SAO CHÉP KẾT QUẢ</string>
+    <string name="btn_scan">QUÉT</string>
+    <string name="btn_clear">Xóa</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_clear_history">Xóa lịch sử</string>
+
+    <!-- Common labels -->
+    <string name="label_host_ip">Máy chủ / IP</string>
+    <string name="label_domain">Tên miền</string>
+    <string name="label_count">Số lần:</string>
+    <string name="label_size_bytes">Kích thước (B):</string>
+    <string name="label_max_hops">Số bước tối đa:</string>
+    <string name="label_protocol">Giao thức:</string>
+    <string name="label_server">Máy chủ:</string>
+    <string name="label_type">Loại:</string>
+    <string name="label_timeout">Hết giờ:</string>
+    <string name="label_threads">Luồng:</string>
+    <string name="label_range">Phạm vi:</string>
+    <string name="label_start">Bắt đầu</string>
+    <string name="label_end">Kết thúc</string>
+
+    <!-- Status indicators -->
+    <string name="status_live">TRỰC TIẾP</string>
+    <string name="status_idle">NGHỈ</string>
+    <string name="status_complete">Hoàn thành</string>
+    <string name="status_scanning">Đang quét…</string>
+
+    <!-- LAN Scanner screen -->
+    <string name="scanner_network_label">Mạng</string>
+    <string name="scanner_no_network">Không phát hiện mạng hoạt động</string>
+    <string name="scanner_no_devices">Chưa tìm thấy thiết bị nào</string>
+    <string name="scanner_devices_found">Tìm thấy %1$d thiết bị</string>
+    <string name="scanner_legend">Chú thích</string>
+    <string name="scanner_legend_gateway">Cổng</string>
+    <string name="scanner_legend_website">Website</string>
+    <string name="scanner_legend_upnp">UPnP</string>
+    <string name="scanner_legend_pingable">Có ping</string>
+    <string name="scanner_legend_scanning">Đang quét</string>
+    <string name="scanner_legend_bonjour">Bonjour</string>
+    <string name="scanner_legend_ipv6">IPv6</string>
+    <string name="scanner_info_interface">Giao diện</string>
+    <string name="scanner_info_ssid">SSID</string>
+    <string name="scanner_info_subnet">Mạng con</string>
+    <string name="scanner_info_gateway">Cổng mặc định</string>
+
+    <!-- Ping screen -->
+    <string name="ping_sent">Đã gửi</string>
+    <string name="ping_lost">Mất</string>
+    <string name="ping_min">Thấp</string>
+    <string name="ping_avg">Trung bình</string>
+    <string name="ping_max">Cao</string>
+    <string name="ping_jitter">Jitter</string>
+    <string name="ping_loss">Mất gói</string>
+    <string name="ping_timeout">★ hết giờ</string>
+
+    <!-- Traceroute screen -->
+    <string name="traceroute_hop_progress">Bước %1$d / %2$d</string>
+    <string name="traceroute_col_ip">IP</string>
+    <string name="traceroute_col_location">Vị trí</string>
+    <string name="traceroute_col_ms">ms</string>
+
+    <!-- DNS/Whois screen -->
+    <string name="dns_tab_dns">DNS</string>
+    <string name="dns_tab_whois">WHOIS</string>
+    <string name="dns_hint">Nhập tên miền và nhấn TRA CỨU để truy vấn bản ghi DNS.</string>
+    <string name="whois_hint">Nhập tên miền và nhấn TRA CỨU để lấy thông tin WHOIS.</string>
+    <string name="whois_domain_info">Thông tin tên miền</string>
+    <string name="whois_registrant">Người đăng ký</string>
+    <string name="whois_name_servers">Máy chủ tên miền</string>
+    <string name="whois_registrar">Nhà đăng ký</string>
+    <string name="whois_created">Ngày tạo</string>
+    <string name="whois_expires">Ngày hết hạn</string>
+    <string name="whois_updated">Ngày cập nhật</string>
+    <string name="whois_organization">Tổ chức</string>
+    <string name="whois_country">Quốc gia</string>
+
+    <!-- Port Scanner screen -->
+    <string name="portscan_found_open">Tìm thấy: %1$d cổng mở</string>
+    <string name="portscan_found_open_plural">Tìm thấy: %1$d cổng mở</string>
+    <string name="portscan_copy_label">Sao chép</string>
+    <string name="portscan_collapse">Thu gọn</string>
+    <string name="portscan_expand">Mở rộng</string>
+
+    <!-- Speed Test screen -->
+    <string name="speedtest_tap_to_start">Nhấn BẮT ĐẦU KIỂM TRA để bắt đầu</string>
+    <string name="speedtest_measuring_ping">Đang đo Ping…</string>
+    <string name="speedtest_downloading">Đang tải xuống…</string>
+    <string name="speedtest_uploading">Đang tải lên…</string>
+    <string name="speedtest_complete">Hoàn thành</string>
+    <string name="speedtest_download">Tải xuống</string>
+    <string name="speedtest_upload">Tải lên</string>
+    <string name="speedtest_ping">Ping</string>
+    <string name="speedtest_jitter">Jitter</string>
+    <string name="speedtest_speed_over_time">Tốc độ theo thời gian</string>
+    <string name="speedtest_history">Lịch sử</string>
+
+    <!-- WiFi Signal screen -->
+    <string name="wifi_not_connected">Chưa kết nối WiFi</string>
+    <string name="wifi_signal_history">Lịch sử tín hiệu</string>
+    <string name="wifi_surrounding_networks">Mạng xung quanh (%1$d)</string>
+    <string name="wifi_view_graph">ĐỒ THỊ</string>
+    <string name="wifi_view_channel">KÊNH</string>
+    <string name="wifi_band_2ghz">2,4 GHz</string>
+    <string name="wifi_band_5ghz">5 GHz</string>
+    <string name="wifi_channel">Kênh</string>
+    <string name="wifi_band">Băng tần</string>
+    <string name="wifi_speed">Tốc độ</string>
+    <string name="wifi_security">Bảo mật</string>
+    <string name="wifi_bssid">BSSID</string>
+    <string name="wifi_hidden_ssid">&lt;ẩn&gt;</string>
+
+    <!-- Settings screen -->
+    <string name="settings_dns_server">Máy chủ DNS</string>
+    <string name="settings_dns_google">Google</string>
+    <string name="settings_dns_cloudflare">Cloudflare</string>
+    <string name="settings_dns_system">Hệ thống</string>
+    <string name="settings_dns_custom">Tùy chỉnh</string>
+    <string name="settings_dns_custom_label">DNS tùy chỉnh</string>
+    <string name="settings_dns_custom_placeholder">vd. 9.9.9.9</string>
+    <string name="settings_dns_active">Đang dùng: %1$s</string>
+    <string name="settings_dns_system_default">Mặc định hệ thống</string>
+    <string name="settings_scan_type">Loại quét mặc định</string>
+    <string name="settings_scan_common">Phổ biến</string>
+    <string name="settings_scan_wellknown">Thông dụng</string>
+    <string name="settings_scan_all">Tất cả</string>
+    <string name="settings_speed_method">Phương thức kiểm tra tốc độ</string>
+    <string name="settings_speed_librespeed">LibreSpeed</string>
+    <string name="settings_speed_direct">CDN trực tiếp</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_language_system">Hệ thống</string>
+    <string name="settings_language_english">Tiếng Anh</string>
+    <string name="settings_language_vietnamese">Tiếng Việt</string>
+    <string name="settings_history_section">Lịch sử kiểm tra tốc độ</string>
+    <string name="settings_history_desc">Xóa tất cả kết quả kiểm tra tốc độ đã lưu khỏi bộ nhớ cục bộ.</string>
+    <string name="settings_clear_dialog_title">Xóa lịch sử</string>
+    <string name="settings_clear_dialog_message">Thao tác này sẽ xóa vĩnh viễn toàn bộ lịch sử kiểm tra tốc độ. Không thể hoàn tác.</string>
+
+    <!-- About screen -->
+    <string name="about_app_description">Bộ công cụ chẩn đoán mạng toàn diện cho Android. Quét mạng cục bộ, đo tốc độ kết nối, theo dõi tuyến đường, tra cứu bản ghi DNS, phân tích cường độ tín hiệu WiFi và nhiều tính năng khác — tất cả trong một ứng dụng.</string>
+    <string name="about_developer">Nhà phát triển</string>
+    <string name="about_dev_name">Tên</string>
+    <string name="about_dev_name_value">Network Analyzer Team</string>
+    <string name="about_dev_contact">Liên hệ</string>
+    <string name="about_dev_contact_value">support@networkanalyzer.app</string>
+    <string name="about_dev_website">Website</string>
+    <string name="about_dev_website_value">https://networkanalyzer.app</string>
+    <string name="about_oss_licenses">Giấy phép mã nguồn mở</string>
+    <string name="about_legal">Pháp lý</string>
+    <string name="about_legal_text">Ứng dụng này được cung cấp nguyên trạng, không có bảo hành dưới bất kỳ hình thức nào. Tính năng quét mạng chỉ nên được sử dụng trên các mạng bạn sở hữu hoặc được cấp phép rõ ràng để kiểm tra.</string>
+    <string name="about_app_icon_desc">Biểu tượng ứng dụng</string>
+</resources>

@@ -40,6 +40,8 @@ import com.networkanalyzer.ui.theme.TextPrimary
 import com.networkanalyzer.ui.theme.TextSecondary
 import com.networkanalyzer.ui.theme.Warning
 import com.networkanalyzer.viewmodel.WifiViewModel
+import androidx.compose.ui.res.stringResource
+import com.networkanalyzer.R
 
 // Convert dBm (-30 best .. -90 worst) to 0..1 fraction
 private fun dbmToFraction(dbm: Int): Float {
@@ -93,7 +95,7 @@ fun WifiSignalScreen(viewModel: WifiViewModel = hiltViewModel()) {
         // ── Surrounding hotspots ────────────────────────────────────────────
         item {
             Text(
-                text = "Surrounding Networks (${surrounding.size})",
+                text = stringResource(R.string.wifi_surrounding_networks, surrounding.size),
                 color = TextPrimary,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp
@@ -121,7 +123,7 @@ private fun ConnectedNetworkCard(network: WifiNetwork?) {
     ) {
         if (network == null) {
             Text(
-                text = "Not connected to WiFi",
+                text = stringResource(R.string.wifi_not_connected),
                 color = TextSecondary,
                 fontSize = 16.sp
             )
@@ -159,11 +161,11 @@ private fun ConnectedNetworkCard(network: WifiNetwork?) {
 
                 InfoGrid(
                     listOf(
-                        "Channel" to network.channel.toString(),
-                        "Band"    to network.band,
-                        "Speed"   to "${network.linkSpeedMbps} Mbps",
-                        "Security" to network.security,
-                        "BSSID"   to network.bssid
+                        stringResource(R.string.wifi_channel) to network.channel.toString(),
+                        stringResource(R.string.wifi_band)    to network.band,
+                        stringResource(R.string.wifi_speed)   to "${network.linkSpeedMbps} Mbps",
+                        stringResource(R.string.wifi_security) to network.security,
+                        stringResource(R.string.wifi_bssid)   to network.bssid
                     )
                 )
             }
@@ -202,7 +204,7 @@ private fun ViewToggle(selectedView: String, onSelect: (String) -> Unit) {
             .clip(RoundedCornerShape(8.dp))
             .background(Surface)
     ) {
-        listOf("graph" to "GRAPH", "channel" to "CHANNEL").forEach { (key, label) ->
+        listOf("graph" to stringResource(R.string.wifi_view_graph), "channel" to stringResource(R.string.wifi_view_channel)).forEach { (key, label) ->
             val active = selectedView == key
             Text(
                 text = label,
@@ -237,7 +239,7 @@ private fun SignalGraphCard(signalHistory: List<Int>) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = "Signal History", color = TextPrimary, fontWeight = FontWeight.SemiBold)
+                Text(text = stringResource(R.string.wifi_signal_history), color = TextPrimary, fontWeight = FontWeight.SemiBold)
                 Text(text = "-30 dBm", color = TextSecondary, fontSize = 11.sp)
             }
 
@@ -291,7 +293,7 @@ private fun ChannelCongestionCard(networks: List<WifiNetwork>) {
             val max24 = counts24.maxOfOrNull { it.second }.coerceAtLeast(1)
 
             Text(
-                text = "2.4 GHz",
+                text = stringResource(R.string.wifi_band_2ghz),
                 color = Primary,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp
@@ -311,7 +313,7 @@ private fun ChannelCongestionCard(networks: List<WifiNetwork>) {
             val max5 = counts5.maxOfOrNull { it.second }.coerceAtLeast(1)
 
             Text(
-                text = "5 GHz",
+                text = stringResource(R.string.wifi_band_5ghz),
                 color = Primary,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp
@@ -391,7 +393,7 @@ private fun SurroundingNetworkItem(network: WifiNetwork) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = network.ssid.ifEmpty { "<hidden>" },
+                    text = network.ssid.ifEmpty { stringResource(R.string.wifi_hidden_ssid) },
                     color = TextPrimary,
                     fontWeight = FontWeight.Medium,
                     fontSize = 14.sp,

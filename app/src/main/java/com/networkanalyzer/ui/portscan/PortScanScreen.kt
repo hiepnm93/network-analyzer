@@ -43,7 +43,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import com.networkanalyzer.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -107,7 +109,7 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
             OutlinedTextField(
                 value = host,
                 onValueChange = { host = it },
-                label = { Text("Host / IP", color = TextSecondary) },
+                label = { Text(stringResource(R.string.label_host_ip), color = TextSecondary) },
                 singleLine = true,
                 enabled = !isScanning,
                 modifier = Modifier.weight(1f),
@@ -144,7 +146,7 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
                 shape = RoundedCornerShape(8.dp)
             ) {
                 Text(
-                    text = if (isScanning) "STOP" else "SCAN",
+                    text = if (isScanning) stringResource(R.string.btn_stop) else stringResource(R.string.btn_scan),
                     color = if (isScanning) TextPrimary else Background,
                     fontWeight = FontWeight.Bold
                 )
@@ -154,7 +156,7 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
         Spacer(modifier = Modifier.height(8.dp))
 
         // --- Scan type chips ---
-        ChipSelectorRow(label = "Type:") {
+        ChipSelectorRow(label = stringResource(R.string.label_type)) {
             SCAN_TYPE_LABELS.forEachIndexed { index, label ->
                 FilterChip(
                     selected = selectedScanTypeIndex == index,
@@ -179,11 +181,11 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Range:", color = TextSecondary, fontSize = 12.sp, modifier = Modifier.width(56.dp))
+                Text(stringResource(R.string.label_range), color = TextSecondary, fontSize = 12.sp, modifier = Modifier.width(56.dp))
                 OutlinedTextField(
                     value = customStart,
                     onValueChange = { customStart = it },
-                    label = { Text("Start", color = TextSecondary) },
+                    label = { Text(stringResource(R.string.label_start), color = TextSecondary) },
                     singleLine = true,
                     enabled = !isScanning,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -201,7 +203,7 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
                 OutlinedTextField(
                     value = customEnd,
                     onValueChange = { customEnd = it },
-                    label = { Text("End", color = TextSecondary) },
+                    label = { Text(stringResource(R.string.label_end), color = TextSecondary) },
                     singleLine = true,
                     enabled = !isScanning,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -221,7 +223,7 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
         Spacer(modifier = Modifier.height(4.dp))
 
         // --- Timeout chips ---
-        ChipSelectorRow(label = "Timeout:") {
+        ChipSelectorRow(label = stringResource(R.string.label_timeout)) {
             TIMEOUT_LABELS.forEachIndexed { index, label ->
                 FilterChip(
                     selected = selectedTimeoutIndex == index,
@@ -240,7 +242,7 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
         Spacer(modifier = Modifier.height(4.dp))
 
         // --- Thread chips ---
-        ChipSelectorRow(label = "Threads:") {
+        ChipSelectorRow(label = stringResource(R.string.label_threads)) {
             THREAD_OPTIONS.forEachIndexed { index, count ->
                 FilterChip(
                     selected = selectedThreadIndex == index,
@@ -310,7 +312,7 @@ fun PortScanScreen(viewModel: PortScanViewModel = hiltViewModel()) {
                                         .height(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("COPY RESULTS", color = Primary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.btn_copy_results), color = Primary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }

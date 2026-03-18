@@ -23,6 +23,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.networkanalyzer.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,13 +79,13 @@ fun SpeedTestScreen(
         // ── Phase label ────────────────────────────────────────────────────────
         item {
             val phaseLabel = when {
-                !isRunning && result == null -> "Tap START TEST to begin"
-                !isRunning && result != null -> "Complete"
+                !isRunning && result == null -> stringResource(R.string.speedtest_tap_to_start)
+                !isRunning && result != null -> stringResource(R.string.speedtest_complete)
                 else -> when (phase) {
-                    SpeedTestPhase.PING     -> "Measuring Ping..."
-                    SpeedTestPhase.DOWNLOAD -> "Downloading..."
-                    SpeedTestPhase.UPLOAD   -> "Uploading..."
-                    SpeedTestPhase.COMPLETE -> "Complete"
+                    SpeedTestPhase.PING     -> stringResource(R.string.speedtest_measuring_ping)
+                    SpeedTestPhase.DOWNLOAD -> stringResource(R.string.speedtest_downloading)
+                    SpeedTestPhase.UPLOAD   -> stringResource(R.string.speedtest_uploading)
+                    SpeedTestPhase.COMPLETE -> stringResource(R.string.speedtest_complete)
                 }
             }
             Text(
@@ -115,14 +117,14 @@ fun SpeedTestScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 MetricCard(
-                    label = "Download",
+                    label = stringResource(R.string.speedtest_download),
                     value = result?.downloadMbps,
                     unit = "Mbps",
                     color = Primary,
                     modifier = Modifier.weight(1f)
                 )
                 MetricCard(
-                    label = "Upload",
+                    label = stringResource(R.string.speedtest_upload),
                     value = result?.uploadMbps,
                     unit = "Mbps",
                     color = Success,
@@ -137,14 +139,14 @@ fun SpeedTestScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 MetricCard(
-                    label = "Ping",
+                    label = stringResource(R.string.speedtest_ping),
                     value = result?.pingMs,
                     unit = "ms",
                     color = Warning,
                     modifier = Modifier.weight(1f)
                 )
                 MetricCard(
-                    label = "Jitter",
+                    label = stringResource(R.string.speedtest_jitter),
                     value = result?.jitterMs,
                     unit = "ms",
                     color = Error,
@@ -163,7 +165,7 @@ fun SpeedTestScreen(
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(
-                            text = "Speed over time",
+                            text = stringResource(R.string.speedtest_speed_over_time),
                             fontSize = 12.sp,
                             color = TextSecondary,
                             modifier = Modifier.padding(bottom = 8.dp)
@@ -193,7 +195,7 @@ fun SpeedTestScreen(
                 )
             ) {
                 Text(
-                    text = if (isRunning) "STOP" else "START TEST",
+                    text = if (isRunning) stringResource(R.string.btn_stop) else stringResource(R.string.btn_start_test),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = Background
@@ -206,7 +208,7 @@ fun SpeedTestScreen(
             item {
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "History",
+                    text = stringResource(R.string.speedtest_history),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = TextSecondary,

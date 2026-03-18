@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.networkanalyzer.ui.theme.*
 import com.networkanalyzer.viewmodel.SettingsViewModel
+import androidx.compose.ui.res.stringResource
+import com.networkanalyzer.R
 
 @Composable
 fun SettingsScreen(
@@ -44,26 +46,26 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // DNS Server
-        SettingsCard(title = "DNS Server") {
+        SettingsCard(title = stringResource(R.string.settings_dns_server)) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SettingsChip(
-                        label = "Google",
+                        label = stringResource(R.string.settings_dns_google),
                         selected = dnsServer == "8.8.8.8",
                         onClick = { viewModel.setDnsServer("8.8.8.8") }
                     )
                     SettingsChip(
-                        label = "Cloudflare",
+                        label = stringResource(R.string.settings_dns_cloudflare),
                         selected = dnsServer == "1.1.1.1",
                         onClick = { viewModel.setDnsServer("1.1.1.1") }
                     )
                     SettingsChip(
-                        label = "System",
+                        label = stringResource(R.string.settings_dns_system),
                         selected = dnsServer == "system",
                         onClick = { viewModel.setDnsServer("system") }
                     )
                     SettingsChip(
-                        label = "Custom",
+                        label = stringResource(R.string.settings_dns_custom),
                         selected = isCustomDns,
                         onClick = {
                             if (customDnsText.isNotBlank()) {
@@ -78,8 +80,8 @@ fun SettingsScreen(
                     OutlinedTextField(
                         value = customDnsText,
                         onValueChange = { customDnsText = it },
-                        label = { Text("Custom DNS", color = TextSecondary, fontSize = 12.sp) },
-                        placeholder = { Text("e.g. 9.9.9.9", color = TextSecondary, fontSize = 12.sp) },
+                        label = { Text(stringResource(R.string.settings_dns_custom_label), color = TextSecondary, fontSize = 12.sp) },
+                        placeholder = { Text(stringResource(R.string.settings_dns_custom_placeholder), color = TextSecondary, fontSize = 12.sp) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Uri,
@@ -101,7 +103,7 @@ fun SettingsScreen(
                     )
                 }
                 Text(
-                    text = "Active: ${if (dnsServer == "system") "System Default" else dnsServer}",
+                    text = stringResource(R.string.settings_dns_active, if (dnsServer == "system") stringResource(R.string.settings_dns_system_default) else dnsServer),
                     color = TextSecondary,
                     fontSize = 11.sp
                 )
@@ -109,20 +111,20 @@ fun SettingsScreen(
         }
 
         // Default Scan Type
-        SettingsCard(title = "Default Scan Type") {
+        SettingsCard(title = stringResource(R.string.settings_scan_type)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SettingsChip(
-                    label = "Common",
+                    label = stringResource(R.string.settings_scan_common),
                     selected = scanType == "common",
                     onClick = { viewModel.setScanType("common") }
                 )
                 SettingsChip(
-                    label = "Well-known",
+                    label = stringResource(R.string.settings_scan_wellknown),
                     selected = scanType == "wellknown",
                     onClick = { viewModel.setScanType("wellknown") }
                 )
                 SettingsChip(
-                    label = "All",
+                    label = stringResource(R.string.settings_scan_all),
                     selected = scanType == "all",
                     onClick = { viewModel.setScanType("all") }
                 )
@@ -130,15 +132,15 @@ fun SettingsScreen(
         }
 
         // Speed Test Method
-        SettingsCard(title = "Speed Test Method") {
+        SettingsCard(title = stringResource(R.string.settings_speed_method)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SettingsChip(
-                    label = "LibreSpeed",
+                    label = stringResource(R.string.settings_speed_librespeed),
                     selected = speedMethod == "librespeed",
                     onClick = { viewModel.setSpeedMethod("librespeed") }
                 )
                 SettingsChip(
-                    label = "Direct CDN",
+                    label = stringResource(R.string.settings_speed_direct),
                     selected = speedMethod == "direct",
                     onClick = { viewModel.setSpeedMethod("direct") }
                 )
@@ -146,20 +148,20 @@ fun SettingsScreen(
         }
 
         // Language
-        SettingsCard(title = "Language") {
+        SettingsCard(title = stringResource(R.string.settings_language)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SettingsChip(
-                    label = "System",
+                    label = stringResource(R.string.settings_language_system),
                     selected = language == "system",
                     onClick = { viewModel.setLanguage("system") }
                 )
                 SettingsChip(
-                    label = "English",
+                    label = stringResource(R.string.settings_language_english),
                     selected = language == "en",
                     onClick = { viewModel.setLanguage("en") }
                 )
                 SettingsChip(
-                    label = "Vietnamese",
+                    label = stringResource(R.string.settings_language_vietnamese),
                     selected = language == "vi",
                     onClick = { viewModel.setLanguage("vi") }
                 )
@@ -167,10 +169,10 @@ fun SettingsScreen(
         }
 
         // Clear History
-        SettingsCard(title = "Speed Test History") {
+        SettingsCard(title = stringResource(R.string.settings_history_section)) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Delete all saved speed test results from local storage.",
+                    text = stringResource(R.string.settings_history_desc),
                     color = TextSecondary,
                     fontSize = 13.sp
                 )
@@ -179,7 +181,7 @@ fun SettingsScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = Error),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("Clear History", color = TextPrimary)
+                    Text(stringResource(R.string.btn_clear_history), color = TextPrimary)
                 }
             }
         }
@@ -192,11 +194,11 @@ fun SettingsScreen(
             onDismissRequest = { showClearDialog = false },
             containerColor = Card,
             title = {
-                Text("Clear History", color = TextPrimary, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.settings_clear_dialog_title), color = TextPrimary, fontWeight = FontWeight.Bold)
             },
             text = {
                 Text(
-                    "This will permanently delete all speed test history. This action cannot be undone.",
+                    stringResource(R.string.settings_clear_dialog_message),
                     color = TextSecondary
                 )
             },
@@ -205,12 +207,12 @@ fun SettingsScreen(
                     viewModel.clearHistory()
                     showClearDialog = false
                 }) {
-                    Text("Clear", color = Error, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.btn_clear), color = Error, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearDialog = false }) {
-                    Text("Cancel", color = TextSecondary)
+                    Text(stringResource(R.string.btn_cancel), color = TextSecondary)
                 }
             }
         )

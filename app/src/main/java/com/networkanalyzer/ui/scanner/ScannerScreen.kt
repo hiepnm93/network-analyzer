@@ -22,6 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import com.networkanalyzer.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -80,7 +82,7 @@ fun ScannerScreen(viewModel: ScannerViewModel = hiltViewModel()) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = if (isScanning) "STOP SCAN" else "SCAN NETWORK",
+                text = if (isScanning) stringResource(R.string.btn_stop_scan) else stringResource(R.string.btn_scan_network),
                 color = if (isScanning) TextPrimary else Background,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp
@@ -107,7 +109,7 @@ fun ScannerScreen(viewModel: ScannerViewModel = hiltViewModel()) {
 
         // Device count
         Text(
-            text = if (devices.isEmpty()) "No devices found yet" else "${devices.size} device(s) found",
+            text = if (devices.isEmpty()) stringResource(R.string.scanner_no_devices) else stringResource(R.string.scanner_devices_found, devices.size),
             color = TextSecondary,
             fontSize = 12.sp,
             modifier = Modifier.padding(bottom = 4.dp)
@@ -137,7 +139,7 @@ private fun NetworkInfoCard(networkInfo: NetworkInfo?) {
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(
-                text = "Network",
+                text = stringResource(R.string.scanner_network_label),
                 color = Primary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
@@ -145,18 +147,18 @@ private fun NetworkInfoCard(networkInfo: NetworkInfo?) {
             Spacer(modifier = Modifier.height(6.dp))
             if (networkInfo == null) {
                 Text(
-                    text = "No active network detected",
+                    text = stringResource(R.string.scanner_no_network),
                     color = TextSecondary,
                     fontSize = 13.sp
                 )
             } else {
-                NetworkInfoRow("Interface", networkInfo.interfaceName)
+                NetworkInfoRow(stringResource(R.string.scanner_info_interface), networkInfo.interfaceName)
                 if (networkInfo.ssid.isNotEmpty() && networkInfo.ssid != "<unknown ssid>") {
-                    NetworkInfoRow("SSID", networkInfo.ssid)
+                    NetworkInfoRow(stringResource(R.string.scanner_info_ssid), networkInfo.ssid)
                 }
-                NetworkInfoRow("Subnet", networkInfo.subnet)
+                NetworkInfoRow(stringResource(R.string.scanner_info_subnet), networkInfo.subnet)
                 if (networkInfo.gatewayIp.isNotEmpty()) {
-                    NetworkInfoRow("Gateway", networkInfo.gatewayIp)
+                    NetworkInfoRow(stringResource(R.string.scanner_info_gateway), networkInfo.gatewayIp)
                 }
             }
         }
@@ -192,7 +194,7 @@ private fun LegendSection() {
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Text(
-                text = "Legend",
+                text = stringResource(R.string.scanner_legend),
                 color = Primary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
@@ -202,13 +204,13 @@ private fun LegendSection() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                LegendItem("\uD83D\uDFE2", "Gateway")
-                LegendItem("\uD83C\uDF10", "Website")
-                LegendItem("\uD83D\uDCE1", "UPnP")
-                LegendItem("\uD83C\uDFD3", "Pingable")
-                LegendItem("\uD83D\uDD0D", "Scanning")
-                LegendItem("\uD83C\uDF4E", "Bonjour")
-                LegendItem("\uD83D\uDD37", "IPv6")
+                LegendItem("\uD83D\uDFE2", stringResource(R.string.scanner_legend_gateway))
+                LegendItem("\uD83C\uDF10", stringResource(R.string.scanner_legend_website))
+                LegendItem("\uD83D\uDCE1", stringResource(R.string.scanner_legend_upnp))
+                LegendItem("\uD83C\uDFD3", stringResource(R.string.scanner_legend_pingable))
+                LegendItem("\uD83D\uDD0D", stringResource(R.string.scanner_legend_scanning))
+                LegendItem("\uD83C\uDF4E", stringResource(R.string.scanner_legend_bonjour))
+                LegendItem("\uD83D\uDD37", stringResource(R.string.scanner_legend_ipv6))
             }
         }
     }

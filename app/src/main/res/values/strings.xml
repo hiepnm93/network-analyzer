@@ -1,4 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App -->
     <string name="app_name">Network Analyzer</string>
+    <string name="app_version">v1.0.0</string>
+    <string name="app_version_full">Version 1.0.0</string>
+
+    <!-- Navigation / Screen titles -->
+    <string name="screen_scanner">LAN Scanner</string>
+    <string name="screen_ping">Ping</string>
+    <string name="screen_traceroute">Traceroute</string>
+    <string name="screen_dns_whois">DNS / Whois</string>
+    <string name="screen_port_scan">Port Scanner</string>
+    <string name="screen_speed_test">Speed Test</string>
+    <string name="screen_wifi_signal">WiFi Signal</string>
+    <string name="screen_settings">Settings</string>
+    <string name="screen_about">About</string>
+
+    <!-- Common buttons -->
+    <string name="btn_go">GO</string>
+    <string name="btn_stop">STOP</string>
+    <string name="btn_scan_network">SCAN NETWORK</string>
+    <string name="btn_stop_scan">STOP SCAN</string>
+    <string name="btn_look">LOOK</string>
+    <string name="btn_start_test">START TEST</string>
+    <string name="btn_copy_raw">COPY RAW</string>
+    <string name="btn_copy_results">COPY RESULTS</string>
+    <string name="btn_scan">SCAN</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_clear_history">Clear History</string>
+
+    <!-- Common labels -->
+    <string name="label_host_ip">Host / IP</string>
+    <string name="label_domain">Domain</string>
+    <string name="label_count">Count:</string>
+    <string name="label_size_bytes">Size (B):</string>
+    <string name="label_max_hops">Max Hops:</string>
+    <string name="label_protocol">Protocol:</string>
+    <string name="label_server">Server:</string>
+    <string name="label_type">Type:</string>
+    <string name="label_timeout">Timeout:</string>
+    <string name="label_threads">Threads:</string>
+    <string name="label_range">Range:</string>
+    <string name="label_start">Start</string>
+    <string name="label_end">End</string>
+
+    <!-- Status indicators -->
+    <string name="status_live">LIVE</string>
+    <string name="status_idle">IDLE</string>
+    <string name="status_complete">Complete</string>
+    <string name="status_scanning">Scanning…</string>
+
+    <!-- LAN Scanner screen -->
+    <string name="scanner_network_label">Network</string>
+    <string name="scanner_no_network">No active network detected</string>
+    <string name="scanner_no_devices">No devices found yet</string>
+    <string name="scanner_devices_found">%1$d device(s) found</string>
+    <string name="scanner_legend">Legend</string>
+    <string name="scanner_legend_gateway">Gateway</string>
+    <string name="scanner_legend_website">Website</string>
+    <string name="scanner_legend_upnp">UPnP</string>
+    <string name="scanner_legend_pingable">Pingable</string>
+    <string name="scanner_legend_scanning">Scanning</string>
+    <string name="scanner_legend_bonjour">Bonjour</string>
+    <string name="scanner_legend_ipv6">IPv6</string>
+    <string name="scanner_info_interface">Interface</string>
+    <string name="scanner_info_ssid">SSID</string>
+    <string name="scanner_info_subnet">Subnet</string>
+    <string name="scanner_info_gateway">Gateway</string>
+
+    <!-- Ping screen -->
+    <string name="ping_sent">Sent</string>
+    <string name="ping_lost">Lost</string>
+    <string name="ping_min">Min</string>
+    <string name="ping_avg">Avg</string>
+    <string name="ping_max">Max</string>
+    <string name="ping_jitter">Jitter</string>
+    <string name="ping_loss">Loss</string>
+    <string name="ping_timeout">★ timeout</string>
+
+    <!-- Traceroute screen -->
+    <string name="traceroute_hop_progress">Hop %1$d / %2$d</string>
+    <string name="traceroute_col_ip">IP</string>
+    <string name="traceroute_col_location">Location</string>
+    <string name="traceroute_col_ms">ms</string>
+
+    <!-- DNS/Whois screen -->
+    <string name="dns_tab_dns">DNS</string>
+    <string name="dns_tab_whois">WHOIS</string>
+    <string name="dns_hint">Enter a domain and press LOOK to query DNS records.</string>
+    <string name="whois_hint">Enter a domain and press LOOK to retrieve WHOIS information.</string>
+    <string name="whois_domain_info">Domain Info</string>
+    <string name="whois_registrant">Registrant</string>
+    <string name="whois_name_servers">Name Servers</string>
+    <string name="whois_registrar">Registrar</string>
+    <string name="whois_created">Created</string>
+    <string name="whois_expires">Expires</string>
+    <string name="whois_updated">Updated</string>
+    <string name="whois_organization">Organization</string>
+    <string name="whois_country">Country</string>
+
+    <!-- Port Scanner screen -->
+    <string name="portscan_found_open">Found: %1$d open port</string>
+    <string name="portscan_found_open_plural">Found: %1$d open ports</string>
+    <string name="portscan_copy_label">Copy</string>
+    <string name="portscan_collapse">Collapse</string>
+    <string name="portscan_expand">Expand</string>
+
+    <!-- Speed Test screen -->
+    <string name="speedtest_tap_to_start">Tap START TEST to begin</string>
+    <string name="speedtest_measuring_ping">Measuring Ping…</string>
+    <string name="speedtest_downloading">Downloading…</string>
+    <string name="speedtest_uploading">Uploading…</string>
+    <string name="speedtest_complete">Complete</string>
+    <string name="speedtest_download">Download</string>
+    <string name="speedtest_upload">Upload</string>
+    <string name="speedtest_ping">Ping</string>
+    <string name="speedtest_jitter">Jitter</string>
+    <string name="speedtest_speed_over_time">Speed over time</string>
+    <string name="speedtest_history">History</string>
+
+    <!-- WiFi Signal screen -->
+    <string name="wifi_not_connected">Not connected to WiFi</string>
+    <string name="wifi_signal_history">Signal History</string>
+    <string name="wifi_surrounding_networks">Surrounding Networks (%1$d)</string>
+    <string name="wifi_view_graph">GRAPH</string>
+    <string name="wifi_view_channel">CHANNEL</string>
+    <string name="wifi_band_2ghz">2.4 GHz</string>
+    <string name="wifi_band_5ghz">5 GHz</string>
+    <string name="wifi_channel">Channel</string>
+    <string name="wifi_band">Band</string>
+    <string name="wifi_speed">Speed</string>
+    <string name="wifi_security">Security</string>
+    <string name="wifi_bssid">BSSID</string>
+    <string name="wifi_hidden_ssid">&lt;hidden&gt;</string>
+
+    <!-- Settings screen -->
+    <string name="settings_dns_server">DNS Server</string>
+    <string name="settings_dns_google">Google</string>
+    <string name="settings_dns_cloudflare">Cloudflare</string>
+    <string name="settings_dns_system">System</string>
+    <string name="settings_dns_custom">Custom</string>
+    <string name="settings_dns_custom_label">Custom DNS</string>
+    <string name="settings_dns_custom_placeholder">e.g. 9.9.9.9</string>
+    <string name="settings_dns_active">Active: %1$s</string>
+    <string name="settings_dns_system_default">System Default</string>
+    <string name="settings_scan_type">Default Scan Type</string>
+    <string name="settings_scan_common">Common</string>
+    <string name="settings_scan_wellknown">Well-known</string>
+    <string name="settings_scan_all">All</string>
+    <string name="settings_speed_method">Speed Test Method</string>
+    <string name="settings_speed_librespeed">LibreSpeed</string>
+    <string name="settings_speed_direct">Direct CDN</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_language_vietnamese">Vietnamese</string>
+    <string name="settings_history_section">Speed Test History</string>
+    <string name="settings_history_desc">Delete all saved speed test results from local storage.</string>
+    <string name="settings_clear_dialog_title">Clear History</string>
+    <string name="settings_clear_dialog_message">This will permanently delete all speed test history. This action cannot be undone.</string>
+
+    <!-- About screen -->
+    <string name="about_app_description">A comprehensive network diagnostic toolkit for Android. Scan your local network, measure connection speed, trace routes, look up DNS records, analyze WiFi signal strength, and more — all from one app.</string>
+    <string name="about_developer">Developer</string>
+    <string name="about_dev_name">Name</string>
+    <string name="about_dev_name_value">Network Analyzer Team</string>
+    <string name="about_dev_contact">Contact</string>
+    <string name="about_dev_contact_value">support@networkanalyzer.app</string>
+    <string name="about_dev_website">Website</string>
+    <string name="about_dev_website_value">https://networkanalyzer.app</string>
+    <string name="about_oss_licenses">Open Source Licenses</string>
+    <string name="about_legal">Legal</string>
+    <string name="about_legal_text">This app is provided as-is, without warranty of any kind. Network scanning features should only be used on networks you own or have explicit permission to test.</string>
+    <string name="about_app_icon_desc">App icon</string>
 </resources>
