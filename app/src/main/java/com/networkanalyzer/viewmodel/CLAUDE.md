@@ -7,5 +7,6 @@
 
 | ID | Time | T | Title | Read |
 |----|------|---|-------|------|
+| #863 | 5:59 AM | 🟣 | LAN Scanner ViewModel implemented with device enrichment | ~497 |
 | #856 | 5:23 AM | 🟣 | Ping feature ViewModel implemented with reactive state management | ~456 |
 </claude-mem-context>

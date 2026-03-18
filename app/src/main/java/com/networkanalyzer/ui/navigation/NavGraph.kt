@@ -25,6 +25,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.networkanalyzer.ui.ping.PingScreen
+import com.networkanalyzer.ui.scanner.ScannerScreen
 import com.networkanalyzer.ui.theme.Background
 import com.networkanalyzer.ui.theme.Primary
 import com.networkanalyzer.ui.theme.TextPrimary
@@ -92,6 +93,7 @@ fun AppNavGraph() {
                 Screen.entries.forEach { screen ->
                     composable(screen.route) {
                         when (screen) {
+                            Screen.Scanner -> ScannerScreen()
                             Screen.Ping -> PingScreen()
                             else -> PlaceholderScreen(screen.title)
                         }
