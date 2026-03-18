@@ -24,10 +24,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.networkanalyzer.ui.about.AboutScreen
 import com.networkanalyzer.ui.dns.DnsWhoisScreen
 import com.networkanalyzer.ui.ping.PingScreen
 import com.networkanalyzer.ui.portscan.PortScanScreen
 import com.networkanalyzer.ui.scanner.ScannerScreen
+import com.networkanalyzer.ui.settings.SettingsScreen
 import com.networkanalyzer.ui.speedtest.SpeedTestScreen
 import com.networkanalyzer.ui.traceroute.TracerouteScreen
 import com.networkanalyzer.ui.wifi.WifiSignalScreen
@@ -105,6 +107,8 @@ fun AppNavGraph() {
                             Screen.PortScan -> PortScanScreen()
                             Screen.SpeedTest -> SpeedTestScreen()
                             Screen.WifiSignal -> WifiSignalScreen()
+                            Screen.Settings -> SettingsScreen()
+                            Screen.About -> AboutScreen()
                             else -> PlaceholderScreen(screen.title)
                         }
                     }
