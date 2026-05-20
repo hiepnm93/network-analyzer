@@ -7,8 +7,6 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -21,6 +19,13 @@
         android:theme="@style/Theme.NetworkAnalyzer"
         android:usesCleartextTraffic="true">
 
+        <meta-data android:name="io.sentry.dsn" android:value="https://477c06c2fdb0167ca445c44ddecb082c@o4511115174019072.ingest.us.sentry.io/4511115190861824" />
+        <meta-data android:name="io.sentry.traces.sample-rate" android:value="0.2" />
+        <meta-data android:name="io.sentry.session-replay.on-error-sample-rate" android:value="0.0" />
+        <meta-data android:name="io.sentry.session-replay.session-sample-rate" android:value="0.0" />
+        <meta-data android:name="io.sentry.anr.enable" android:value="true" />
+        <meta-data android:name="io.sentry.send-default-pii" android:value="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -31,14 +36,8 @@
             </intent-filter>
         </activity>
 
-        <service
-            android:name=".service.NetworkTaskService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="network_task" />
-        </service>
+
+
 
     </application>
 

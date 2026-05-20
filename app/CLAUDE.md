@@ -7,6 +7,8 @@
 
 | ID | Time | T | Title | Read |
 |----|------|---|-------|------|
+| #995 | 7:47 AM | ✅ | Application ID Changed to Domain-Based Package Name | ~297 |
+| #967 | 7:29 AM | ✅ | Updated Network Analyzer to Target Android 15 SDK | ~262 |
 | #827 | 5:13 AM | 🟣 | Complete Android project scaffold created and verified with successful build | ~621 |
 | #826 | 5:12 AM | 🟣 | Network Analyzer project infrastructure fully scaffolded and committed | ~370 |
 | #823 | 5:07 AM | ✅ | Android project structure initialization begun with ProGuard configuration file | ~369 |

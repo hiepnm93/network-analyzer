@@ -7,12 +7,12 @@ plugins {
 
 android {
     namespace = "com.networkanalyzer"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.networkanalyzer"
+        applicationId = "com.hetsach.networkanalyzer"
         minSdk = 29
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
 
@@ -53,6 +53,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     composeOptions {
@@ -100,6 +101,9 @@ dependencies {
     implementation(libs.dnsjava)
 
     implementation(libs.coroutines.android)
+
+    implementation(libs.sentry.android)
+    implementation(libs.sentry.okhttp)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.junit.ext)
